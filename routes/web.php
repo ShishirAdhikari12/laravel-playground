@@ -37,6 +37,6 @@ Route::get('/counter', function () {
     return [
         'Counter 1' => $counter1->count,
         'Counter 2' => $counter2->count,
-    ];
+    ]; // the both objects are the same instance of ProductCounter class, so the count will be the same for both counters
 });
 
