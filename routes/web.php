@@ -2,6 +2,7 @@
 
 use App\Contracts\PaymentService;
 use App\Http\Controllers\StudentController;
+use App\Services\ProductCounter;
 use App\Services\StudentDetailsService;
 use Illuminate\Support\Facades\Route;
 
@@ -23,5 +24,19 @@ Route::get('/student/{name}', function (StudentDetailsService $studentService, $
 Route::get('/pay', function (PaymentService $payment) {
 
     return $payment->pay(500);
+});
+
+Route::get('/counter', function () {
+
+    $counter1 = app(ProductCounter::class);
+
+    $counter1->increment();
+
+    $counter2 = app(ProductCounter::class);
+
+    return [
+        'Counter 1' => $counter1->count,
+        'Counter 2' => $counter2->count,
+    ];
 });
 

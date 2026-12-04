@@ -6,6 +6,7 @@ use App\Contracts\NotificationService;
 use App\Contracts\PaymentService;
 use App\Services\EmailNotificationService;
 use App\Services\EsewaPaymentService;
+use App\Services\ProductCounter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
@@ -22,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             PaymentService::class, EsewaPaymentService::class
         );
+        $this->app->singleton(ProductCounter::class);
     }
 
     /**
