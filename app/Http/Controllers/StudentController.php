@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Contracts\NotificationService;
 use App\Models\Student;
 use App\Services\GreetingService;
 use App\Services\PaymentService;
@@ -49,6 +50,12 @@ class StudentController extends Controller
         $this->payment = app(PaymentService::class);
 
         return $this->payment->processPayment();
+    }
+
+
+    public function notify(NotificationService $notificationService, $message="Hello world!")
+    {
+        return $notificationService->send($message);
     }
 
 
