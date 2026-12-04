@@ -15,18 +15,24 @@ class StudentController extends Controller
     public function __construct(GreetingService $greetingService)
     {
         $this->service = $greetingService;
-    }    
+    }
 
     public function sayGreetToUser()
     {
         // $greetService = new GreetingService();
+
+        // $greetService = app(GreetingService::class);
+        // return $greetService->greet("Hare");
 
         return $this->service->greet("Ram");
     }
 
     public function sayFarewellToUser()
     {
-        // $greetService = new GreetingService();
+        // $greetService = new GreetingService();     // PHP will make the object
+
+        // $greetService = app(GreetingService::class);
+        // return $greetService->farewell("Hare");          // Service container will create it
 
         return $this->service->farewell("Hari");
     }
@@ -36,11 +42,12 @@ class StudentController extends Controller
         return $request->getStudentDetails($student);
     }
 
-    
+
     public function checkout()
     {
-        $this->payment = new PaymentService();
-        
+        // $this->payment = new PaymentService();
+        $this->payment = app(PaymentService::class);
+
         return $this->payment->processPayment();
     }
 
