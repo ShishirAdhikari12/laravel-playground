@@ -40,6 +40,9 @@ Route::get('/counter', function () {
 
 
 Route::get('/products', function (ProductService $service) {
-    return $service->getProducts();
+    return [
+        "Products" => $service->getProducts(),
+        "Users" => $service->getUsers()
+    ];
 });
 
